@@ -26,6 +26,8 @@ description: 做网页、界面、交互、动画、输入框之前先读：轩�
    ❌ 弯路：`repeating-linear-gradient`、伪元素、`background-size` 裁剪。iOS 会把渐变按元素大小拉伸。
 3. **内容把列撑宽，iPhone 整页被缩放**：flex / grid 里的列加 `min-width: 0`。
    ❌ 弯路：挨个改输入框的 `min-width`、`contain: inline-size`、全局 `overflow: hidden`。
+4. **加到主屏幕以后上下有空白**：只在主屏幕打开（standalone）时，让 `html` 至少撑到整屏高：`min-height: min(100lvh, calc(100% + env(safe-area-inset-top)))`，再配 `apple-mobile-web-app-capable` 和 `status-bar-style=black-translucent`；按钮用 `env(safe-area-inset-*)` 让开灵动岛和最底下那根横线。做法见 ember 5fd892b。
+   ❌ 弯路：量出底下空了多少，再把铺满的层往下撑（cloudnest 41368d9），真机上画不出来，撤回了。
 
 ## 验收
 
